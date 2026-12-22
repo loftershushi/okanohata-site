@@ -720,3 +720,26 @@ main p,main li{text-wrap:wrap}
   .koyomi-grid .yr{font-size:10.5px}
   .koyomi-bar--early em{font-size:10px}
 }
+
+/* 2026-12-22 mashuさん「iPad で見るとトップと Yamato の欄が変」：
+   901〜1279px（大きい iPad の縦・iPad の横向き）では、トップの店先と Yamato の欄を左右2列にせず、
+   768px の iPad と同じ「上下に積む形」にする（2列だと右の列が細く、トップの言葉が1〜2文字で折れ、Yamato の写真が説明に重なっていた）。
+   パソコン（1280px 以上）とスマホは今のまま */
+@media (min-width:901px) and (max-width:1279px){
+  /* トップ：写真の下に看板（2列をやめる） */
+  .hero--shop{display:block;height:auto;min-height:0}
+  .hero--shop .photo{height:clamp(320px,40svh,480px)}
+  .hero--shop .stall{display:block;padding:0 32px 40px}
+  .banner{margin:-56px auto 0;max-width:680px}
+  .shop-row{margin:30px auto 0;max-width:680px}
+  .hero--shop .hero-btns{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;max-width:680px;margin:30px auto 0}
+  /* Yamato：写真の下に名前・説明・ひとこと（吹き出しの角は上向き） */
+  .member{grid-template-columns:minmax(0,1fr);align-items:start}
+  .member > div:last-child{display:block}
+  .member .say{margin-top:22px}
+  .member .say::before{left:32px;top:-10px;border:10px solid transparent;border-top:0;border-bottom-color:var(--white)}
+}
+
+/* 2026-12-22 mashuさん「帯のかぶりも直して」：小さい iPad の縦（761〜899px）は、左の「ご予約受付中」の帯（幅55px）が
+   本文の左端（46〜50px）にかぶっていた。この幅だけ本文の左右の余白を 72px にして、帯は残したまま重ならないようにする */
+@media (min-width:761px) and (max-width:899px){ :root{--pad-x:72px} }
