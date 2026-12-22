@@ -743,3 +743,8 @@ main p,main li{text-wrap:wrap}
 /* 2026-12-22 mashuさん「帯のかぶりも直して」：小さい iPad の縦（761〜899px）は、左の「ご予約受付中」の帯（幅55px）が
    本文の左端（46〜50px）にかぶっていた。この幅だけ本文の左右の余白を 72px にして、帯は残したまま重ならないようにする */
 @media (min-width:761px) and (max-width:899px){ :root{--pad-x:72px} }
+/* フッター：タブレット・小さめのパソコンでは UBAKU のサイトの並びを下の段に（2026-12-20） */
+@media (min-width:761px) and (max-width:1279px){
+  .footer-op .wrap{grid-template-columns:auto minmax(0,1fr)}
+  .footer-op-end{grid-column:1 / -1;justify-items:start}
+}
